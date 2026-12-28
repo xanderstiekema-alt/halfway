@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation | Halfway</title>
+<style>
+:root{color-scheme:light dark;--grond:#fff;--inkt:#202020;--zacht:#5d5d62;--lijn:#ececef}
+@media(prefers-color-scheme:dark){:root{--grond:#0b1224;--inkt:#fff;--zacht:#b4bdd2;--lijn:#1c2748}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grond);color:var(--inkt);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header,main{max-width:680px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:baseline;justify-content:space-between;padding-top:26px;gap:20px}
+.merk{font-size:21px;font-weight:800;letter-spacing:-.045em;color:inherit;text-decoration:none}
+nav{display:flex;gap:18px}
+nav a{color:var(--zacht);text-decoration:none;font-size:15px;font-weight:600;padding:8px 0}
+nav a[aria-current]{color:var(--inkt)}
+h1{font-size:clamp(34px,8vw,46px);line-height:1.05;letter-spacing:-.038em;margin:56px 0 10px;text-wrap:balance}
+h2{font-size:21px;letter-spacing:-.02em;margin:38px 0 6px}
+p{margin:0 0 10px;text-wrap:pretty}
+p.zacht{color:var(--zacht)}
+main{padding-bottom:90px}
+main a{color:inherit;font-weight:600}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+mark{background:#ffe08a;color:#202020;border-radius:5px;padding:1px 5px}
+</style>
+</head>
+<body>
+<header><a class="merk" href="index.html">Halfway</a><nav><a href="index.html">Help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav></header>
+<main>
+<h1>Someone is waiting for you</h1>
+<p>Halfway is an app for two people who live apart. You both do one small thing a day, and a bridge grows between you.</p>
+<p id="met" hidden>Your code is <strong id="code" style="font-size:24px;letter-spacing:.06em"></strong></p>
+<p style="margin-top:26px"><a id="open" href="halfway://join" style="display:inline-block;background:var(--inkt);color:var(--grond);text-decoration:none;border-radius:28px;padding:15px 30px">Open Halfway</a></p>
+<p class="zacht" style="margin-top:22px">Don’t have the app yet? Get it first, then open this link again or type the code after tapping “I have a code”.</p>
+<script>
+const c = (location.hash.match(/code=([A-Za-z0-9]{6})$/) || [])[1]
+if (c) {
+  document.getElementById('code').textContent = c.slice(0, 3).toUpperCase() + ' ' + c.slice(3).toUpperCase()
+  document.getElementById('met').hidden = false
+  document.getElementById('open').href = 'halfway://join?code=' + c
+}
+</script>
+</main>
+</body>
+</html>
